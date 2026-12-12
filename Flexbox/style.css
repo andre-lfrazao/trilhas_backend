@@ -1,0 +1,116 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #0b2239;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: sans-serif;
+}
+
+/* Grade principal com os 8 quadros (4 colunas x 2 linhas) */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    max-width: 1120px;
+    width: 100%;
+    justify-content: center;
+}
+
+/* Estilo base de cada quadrado */
+.quadro {
+    width: 260px;
+    height: 240px;
+    background-color: #132f4c;
+    border: 1px dashed #2c4c6e;
+    border-radius: 10px;
+    padding: 16px;
+    display: flex;
+    gap: 4px;
+}
+
+/* Caixinhas coloridas */
+.caixa {
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+}
+
+.c1 { background-color: #90caf9; } /* Azul bem claro */
+.c2 { background-color: #64b5f6; } /* Azul claro */
+.c3 { background-color: #42a5f5; } /* Azul médio */
+.c4 { background-color: #2962ff; } /* Azul escuro */
+
+/* --- SOLUÇÕES DE CADA QUADRO --- */
+
+/* Quadro 1: Alinhamento padrão no topo à esquerda */
+.q1 {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-start;
+}
+
+/* Quadro 2: Coluna de baixo para cima (azul claro embaixo), encostada à esquerda */
+.q2 {
+    flex-direction: column-reverse;
+    justify-content: flex-start;
+    align-items: flex-start;
+}
+
+/* Quadro 3: Coluna distribuída no centro horizontal */
+.q3 {
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Quadro 4: Linha centralizada vertical e horizontalmente */
+.q4 {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Quadro 5: Linha encostada embaixo à direita */
+.q5 {
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: flex-end;
+}
+
+/* Quadro 6: Linha no topo com o segundo item esticado (flex-grow) */
+.q6 {
+    flex-direction: row;
+    align-items: flex-start;
+}
+.q6 .c2 {
+    flex-grow: 1;
+}
+
+/* Quadro 7: Linha no topo com o terceiro item branco */
+.q7 {
+    flex-direction: row;
+    align-items: flex-start;
+}
+.q7 .c3 {
+    background-color: #ffffff;
+}
+
+/* Quadro 8: Quebra de linha (wrap) formando 2x2 com blocos maiores */
+.q8 {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-content: space-between;
+    gap: 8px;
+}
+.q8 .caixa {
+    width: 84px;
+    height: 84px;
+}
